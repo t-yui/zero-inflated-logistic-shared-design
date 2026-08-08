@@ -2,7 +2,7 @@
 
 This repository is dedicated to the data availability for the paper [**Zero-Inflated Logistic Regression Models with Shared Design: Identifiability, Existence of Estimates, and a Relabeling Rule**](https://doi.org/10.48550/arXiv.2604.20322).
 
-# How to reproduce the numerical results
+# How to conduct simulations
 
 ## Package Installation
 
