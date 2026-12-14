@@ -85,7 +85,7 @@ def simulation_tables():
                 "divergent": 100 * df["divergent"].mean(),
                 "divergent_face": 100 * face.mean() if len(div) else np.nan,
                 "lr_rule_correct": 100 * df.loc[ok, "lr_rule_correct"].mean(),
-                "population_correct": "Yes" if pop.loc[s, "lr_rule_population_correct"] else "No",
+                "population_correct": ("Yes" if pop.loc[s, "lr_rule_population_correct"] else "No"),
                 "error_median": df.loc[ok, "label_invariant_error"].median(),
                 "n_ok": int(ok.sum()),
             }
@@ -94,20 +94,24 @@ def simulation_tables():
     comp.to_csv(CONFIG["OUTPUT_DIR"] / "simulation_computation.csv", index=False)
     lines = [
         f"{r.scenario} & {fmt(r.zero_rate, 1)} & {fmt(r.converged, 1)} & {fmt(r.divergent, 1)} & "
-        f"{fmt(r.divergent_face, 1)} & {fmt(r.lr_rule_correct, 1)} & {r.population_correct} & "
+        f"{fmt(r.divergent_face, 1)} & {fmt(r.lr_rule_correct, 1)} & "
         f"{fmt(r.error_median)} \\\\"
         for r in comp.itertuples()
     ]
     write(
         "tab_simulation_computation.tex",
-        "\\begin{tabular}{lrrrrrcr}\n\\toprule\n"
+        "\\begin{tabular}{lrrrrrr}\n\\toprule\n"
         "Scenario & Zeros (\\%) & Criterion met (\\%) & Divergent (\\%) & Boundary (\\%) & Correct order (\\%) & "
-        "Population & Error \\\\\n\\midrule\n" + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}\n",
+        "Error \\\\\n\\midrule\n" + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}\n",
     )
     write(
         "tab_simulation_beta.tex",
         table_bias(
-            ok_reps, ["zilr_beta", "lr_beta"], ["ZILR", "LR"], "\\beta", lambda s: beta_true
+            ok_reps,
+            ["zilr_beta", "lr_beta"],
+            ["ZILR", "LR"],
+            "\\beta",
+            lambda s: beta_true,
         ),
     )
     write(
@@ -167,7 +171,14 @@ def application_tables():
         + "\n\\bottomrule\n\\end{tabular}\n",
     )
     tab = pd.read_csv(app / "shared_solutions.csv")
-    labels = {"intercept": "Intercept", "insured": "insured", "usualcare": "usualcare", "age": "age", "bmi": "bmi", "female": "female"}
+    labels = {
+        "intercept": "Intercept",
+        "insured": "insured",
+        "usualcare": "usualcare",
+        "age": "age",
+        "bmi": "bmi",
+        "female": "female",
+    }
     write(
         "tab_nhanes_shared.tex",
         "\\begin{tabular}{lrrrrr}\n\\toprule\n"
@@ -190,7 +201,9 @@ def application_tables():
     write(
         "tab_nhanes_context.tex",
         "\\begin{tabular}{llrr}\n\\toprule\nComponent & Term & Estimate & SE \\\\\n\\midrule\n"
-        + "\n".join(f"{r.component} & {labels[r.term]} & {fmt(r.estimate)} & {fmt(r.se)} \\\\" for r in est.itertuples())
+        + "\n".join(
+            f"{r.component} & {labels[r.term]} & {fmt(r.estimate)} & {fmt(r.se)} \\\\" for r in est.itertuples()
+        )
         + "\n\\bottomrule\n\\end{tabular}\n",
     )
     age = pd.read_csv(app / "age_comparison.csv")
