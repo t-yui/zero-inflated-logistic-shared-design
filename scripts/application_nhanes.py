@@ -137,7 +137,7 @@ def main():
     for name, ll, k, gmax in [
         ("Logistic regression", lr["loglik"], X_s.shape[1], lr["grad_max"]),
         ("Zero-inflated, shared design", shared["loglik"], 2 * X_s.shape[1], shared["grad_max"]),
-        ("Zero-inflated, context-based", context["loglik"], X_d.shape[1] + Z_d.shape[1], context["grad_max"]),
+        ("Zero-inflated, partially shared", context["loglik"], X_d.shape[1] + Z_d.shape[1], context["grad_max"]),
     ]:
         comp.append({"model": name, "n_params": k, "loglik": ll, "AIC": -2 * ll + 2 * k, "grad_max": gmax})
     comp = pd.DataFrame(comp)
@@ -172,7 +172,7 @@ def main():
     }
     print(shared_info)
 
-    # context-based specification: estimates and standard errors
+    # model with partially shared covariates: estimates and standard errors
     theta_c = np.concatenate([context["beta"], context["gamma"]])
     cov = np.linalg.inv(-zilr_hessian(theta_c, X_d, Z_d, y))
     se = np.sqrt(np.diag(cov))
@@ -187,7 +187,7 @@ def main():
     est.to_csv(out / "context_estimates.csv", index=False)
     print(est.round(3).to_string(index=False))
 
-    # local maxima of the context-based specification
+    # local maxima of the model with partially shared covariates
     sols = []
     for _ in range(CONFIG["N_LOCAL_STARTS"]):
         r = fit_zilr(X_d, Z_d, y, rng, 1, CONFIG["INIT_SD_LOCAL"], CONFIG["MAX_ITER"])
