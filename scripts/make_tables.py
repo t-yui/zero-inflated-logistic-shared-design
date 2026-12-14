@@ -101,7 +101,7 @@ def simulation_tables():
     write(
         "tab_simulation_computation.tex",
         "\\begin{tabular}{lrrrrrcr}\n\\toprule\n"
-        "Scenario & Zeros (\\%) & Converged (\\%) & Divergent (\\%) & Boundary (\\%) & Correct order (\\%) & "
+        "Scenario & Zeros (\\%) & Converged (\\%) & Large norm (\\%) & Boundary (\\%) & Correct order (\\%) & "
         "Population & Error \\\\\n\\midrule\n" + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}\n",
     )
     write(
