@@ -1,37 +1,73 @@
 # zero-inflated-logistic-shared-design
 
-This repository is dedicated to the data availability for the paper [**Zero-Inflated Logistic Regression Models with Shared Design: Identifiability, Existence of Estimates, and a Relabeling Rule**](https://doi.org/10.48550/arXiv.2604.20322).
+This repository is dedicated to the code availability for the paper: **Revisiting the Zero-Inflated Logistic Regression Model: Sign Flip under Misspecification, Existence of the Maximum Likelihood Estimate, and Identifiability with Shared Covariates**.
 
-# How to conduct simulations
+## Requirements
 
-## Package Installation
+- Python ≥ 3.11 (tested with Python 3.11)
+- Required libraries: [requirements.txt](requirements.txt)
 
-### Python
+## License
 
-```bash
-pip install -r requirements.txt
+This repository is licensed under the [MIT License](LICENSE).
+
+## Perform experiments in the paper
+
+For preparation, execute the following commands.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install -r requirements.txt
 ```
 
-### R
+To perform all experiments, execute the following command.
 
-```bash
-Rscript install_packages.R
+```sh
+bash run_all_experiments.sh
 ```
 
-## Simulation study
+To perform each experiment separately, set the configures of each script and execute the following commands in `scripts/`.
 
-```bash
-python simulation.py
+1. Pseudo-true value of the logistic regression model under the zero-inflated model
+
+```sh
+python3 experiments_sign_flip.py
 ```
 
-## Gibbs sampling for posterior distribution
+2. Simulation study of maximum likelihood estimation with the shared design[^1]
 
-```bash
-python bayesian_zilr.py
+```sh
+python3 simulation_estimation.py
 ```
 
-## Application to NHANES data
+3. Posterior distribution with the shared design
 
-```bash
-Rscript application.R
+```sh
+python3 experiments_posterior.py
 ```
+
+4. Downloading NHANES 2017--2018 data before the application
+
+```sh
+python3 download_data.py
+```
+
+5. Application to NHANES data
+
+```sh
+python3 application_nhanes.py
+```
+
+6. Creating tables and abstracting values in the paper
+
+```sh
+python3 make_tables.py
+```
+
+[^1]: Set `N_JOBS` in the config according to the number of available cores.
+
+## Contents of `scripts/`
+
+- `zilr.py`: log-likelihood functions, score functions, and maximum likelihood computation of the logistic regression model and the zero-inflated logistic regression model, and data generation
+- `utils.py`: effective sample size and figure output
