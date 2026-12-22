@@ -1,6 +1,6 @@
 # zero-inflated-logistic-shared-design
 
-This repository is dedicated to the code availability for the paper: **Revisiting the Zero-Inflated Logistic Regression Model: Sign Flip under Misspecification, Existence of the Maximum Likelihood Estimate, and Identifiability with Shared Covariates**.
+This repository is dedicated to the code availability for the paper: **Revisiting Zero-Inflated Logistic Regression: Sign Flip under Misspecification, Existence of the Maximum Likelihood Estimate, and Identifiability with Shared Covariates**.
 
 ## Requirements
 
